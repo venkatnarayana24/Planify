@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="script.js"></script>
+
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="home.html">Planify</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link nav-hover" href="events.html">Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-hover" href="registered-events.html">Registered Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-hover" href="your-events.html">Your Events</a>
+          </li>
+        </ul>
+        <span class="navbar-text me-3 nav-hover" id="userInfo"></span>
+        <button class="btn btn-outline-light" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container mt-4">
+  <h2 class="mb-4">Upcoming Events</h2>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+    <!-- Event 1 -->
+    <div class="col">
+      <div class="event-card">
+        <div class="img-container">
+          <img src="/event1.jpg" alt="Event 1">
+          <div class="event-info">
+            <h5>Music Festival</h5>
+            <span>Age: 18+</span>
+          </div>
+          <div class="event-hover-details">
+            <p>Price: $50</p>
+            <p><strong>Ends in:</strong> <span class="countdown"></span></p>
+            <p>Location: New York</p>
+            <button class="btn btn-primary btn-sm register-btn">Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 2 -->
+    <div class="col">
+      <div class="event-card">
+        <div class="img-container">
+          <img src="/event3.png" alt="Event 2" style="height: 275px;">
+          <div class="event-info">
+            <h5>Kids Game Festival</h5>
+            <span>Age: 6+</span>
+          </div>
+          <div class="event-hover-details">
+            <p>Price: Free</p>
+            <p><strong>Ends in:</strong> <span class="countdown"></span></p>
+            <p>Location: London</p>
+            <button class="btn btn-primary btn-sm register-btn">Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 3 -->
+    <div class="col">
+      <div class="event-card">
+        <div class="img-container">
+          <img src="/food.jpeg" alt="Event 3">
+          <div class="event-info">
+            <h5>Food Carnival</h5>
+            <span>Age: All</span>
+          </div>
+          <div class="event-hover-details">
+            <p>Price: $10</p>
+            <p><strong>Ends in:</strong> <span class="countdown"></span></p>
+            <p>Location: Paris</p>
+            <button class="btn btn-primary btn-sm register-btn">Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add more events here -->
+    
+  </div>
+</div>
+<style>
+.event-card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.img-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-container img {
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover .img-container img {
+  transform: scale(1.1);
+}
+
+/* Always visible name + age */
+.event-info {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Hidden details by default */
+.event-hover-details {
+  position: absolute;
+  bottom: -100px;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+/* Show details on hover */
+.event-card:hover .event-hover-details {
+  bottom: 0;
+  opacity: 1;
+}
+
+
+
+  
+    .nav-hover:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
+    }
+    #userInfo { cursor: pointer !important; }
+  </style>
+
+  <!-- Scripts at end -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="script.js"></script>
+
+  <script>
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!loggedInUser) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("userInfo").textContent = `${loggedInUser.name} | Points: ${loggedInUser.points ?? 0}`;
+    }
+  </script>
+  <script>
+  // Assign random future dates for each event (1 to 15 days from now)
+  const countdownElements = document.querySelectorAll(".countdown");
+  countdownElements.forEach(span => {
+    const daysAhead = Math.floor(Math.random() * 15) + 1; // 1–15 days ahead
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + daysAhead);
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate.getTime() - now;
+
+      if (distance <= 0) {
+        span.textContent = "Ended";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      span.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+  </script>
+<!-- Only showing the important JS changes here -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.querySelector(".row.g-4");
+  const storedEvents = JSON.parse(localStorage.getItem("customEvents") || "[]");
+
+  storedEvents.forEach(ev => {
+    const col = document.createElement("div");
+    col.className = "col";
+    col.innerHTML = `
+      <div class="event-card">
+        <div class="img-container">
+          <img src="${ev.image}" alt="${ev.name}">
+          <div class="event-info">
+            <h5>${ev.name}</h5>
+            <span>Age: ${ev.age}</span>
+          </div>
+          <div class="event-hover-details">
+            <p>Price: ${ev.cost}</p>
+            <p><strong>Ends in:</strong> <span class="countdown"></span></p>
+            <p>Location: ${ev.location}</p>
+            <button class="btn btn-primary btn-sm register-btn">Register</button>
+          </div>
+        </div>
+      </div>
+    `;
+    container.prepend(col); // Show new events at top
+
+    // Countdown for custom event
+    const countdownEl = col.querySelector(".countdown");
+    const targetDate = new Date(ev.date);
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if (distance <= 0) {
+        countdownEl.textContent = "Ended";
+        return;
+      }
+      const d = Math.floor(distance / (1000*60*60*24));
+      const h = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+      const m = Math.floor((distance % (1000*60*60)) / (1000*60));
+      const s = Math.floor((distance % (1000*60)) / 1000);
+      countdownEl.textContent = `${d}d ${h}h ${m}m ${s}s`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  });
+});
+</script>
+
+
+
+</body>
+</html>
